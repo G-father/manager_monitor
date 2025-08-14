@@ -43,7 +43,7 @@ INIT_APPS = [
     'rest_framework',
     'django_filters',
     'host',
-    'manager_monitor.middleware.RequestTimingMiddleware',
+
 ]
 INSTALLED_APPS += INIT_APPS
 
@@ -63,6 +63,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'manager_monitor.middleware.RequestTimingMiddleware',
 ]
 
 ROOT_URLCONF = 'manager_monitor.urls'
@@ -172,7 +173,7 @@ LOGGING = {
         'request_timing_file': {
             'level': 'DEBUG',
             'class': 'logging.handlers.TimedRotatingFileHandler',
-            'filename': 'logs/request_timing.log',
+            'filename': 'logs/request_timing.logs',
             'when': 'midnight',  # 每天轮换
             'backupCount': 7,   # 保留7天
             'formatter': 'verbose',

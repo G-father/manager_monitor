@@ -18,7 +18,7 @@ class RequestTimingMiddleware(MiddlewareMixin):
         if not self.logger.handlers:
             from logging.handlers import TimedRotatingFileHandler
             handler = TimedRotatingFileHandler(
-                'logs/request_timing.log',
+                'logs/request_timing.logs',
                 when='midnight',  # 每天轮换
                 backupCount=7,  # 保留7天日志
                 encoding='utf-8'
